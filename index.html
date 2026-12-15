@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영천 성경철강농자재 | 비닐하우스 파이프 · 포도 비가림 · 관수 자재 · 각종 비닐</title>
+<meta name="description" content="영천 성경철강농자재 (경북 영천시 천문로 650, T. 054-333-1150, H. 010-4074-2141) — 비닐하우스 파이프, 포도 비가림 자재, 관수 자재, 공구·철물, 각종 비닐 등 농자재 일체. 수량 산출과 현장 배달.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --green-900:#1f3a2b; --green-700:#2f5d3f; --green-500:#4d8a5c; --green-100:#e8f0e6;
+    --soil:#8a5a32; --wheat:#e9c46a; --cream:#faf7f0; --ink:#1d2320; --muted:#5f6b64; --line:#dfe5dc;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(250,247,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;color:var(--green-900)}
+  .logo-mark{width:38px;height:38px;border-radius:10px;background:var(--green-700);display:grid;place-items:center}
+  .nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:.97rem}
+  .nav ul a{color:var(--muted);transition:color .2s}
+  .nav ul a:hover{color:var(--green-700)}
+  .nav-cta{background:var(--green-700);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.95rem}
+  .menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--green-900)}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 15%,#4f7d52 0%,#2f5d3f 35%,var(--green-900) 75%);color:#fff;min-height:min(860px,calc(100svh - 70px));display:flex;align-items:center}
+  #hero3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity 1.2s}
+  .hero.has3d #hero3d{opacity:1}
+  .hero > .wrap{width:100%}
+  .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(24,46,34,.88) 0%,rgba(24,46,34,.55) 38%,rgba(24,46,34,0) 62%),linear-gradient(0deg,rgba(24,46,34,.55),transparent 30%)}
+  .hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:96px;padding-bottom:110px;position:relative;z-index:1}
+  .eyebrow{display:inline-block;background:rgba(233,196,106,.18);color:var(--wheat);border:1px solid rgba(233,196,106,.4);padding:6px 14px;border-radius:999px;font-size:.88rem;font-weight:700;margin-bottom:22px}
+  .hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.25;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:var(--wheat)}
+  .hero p.lead{font-size:1.12rem;opacity:.88;max-width:520px;margin-bottom:34px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:12px;font-weight:700;font-size:1rem;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-wheat{background:var(--wheat);color:var(--green-900)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+  .hero-photo{margin:0;background:var(--cream);border-radius:24px;padding:12px 12px 14px;box-shadow:0 24px 50px rgba(0,0,0,.28);transform:rotate(1.5deg)}
+  .hero-photo img{display:block;width:100%;height:auto;border-radius:16px}
+  .hero-photo figcaption{text-align:center;color:var(--muted);font-size:.85rem;font-weight:600;margin-top:8px}
+  .brand{letter-spacing:-.01em;text-shadow:0 1px 0 rgba(0,0,0,.08)}
+  .hero-copy > *{opacity:0;transform:perspective(800px) translateY(28px) rotateX(14deg);animation:heroIn .9s cubic-bezier(.2,.8,.2,1) forwards}
+  .hero-copy > *:nth-child(2){animation-delay:.12s}.hero-copy > *:nth-child(3){animation-delay:.24s}.hero-copy > *:nth-child(4){animation-delay:.36s}
+  @keyframes heroIn{to{opacity:1;transform:none}}
+  .hero-tag{position:absolute;right:28px;bottom:28px;z-index:2;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);padding:10px 16px;border-radius:999px;font-size:.86rem;font-weight:600;opacity:0;animation:heroIn .8s 3.4s forwards}
+  .hero-tag span{width:8px;height:8px;border-radius:50%;background:var(--wheat);box-shadow:0 0 0 0 rgba(233,196,106,.7);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(233,196,106,0)}100%{box-shadow:0 0 0 0 rgba(233,196,106,0)}}
+  .scroll-cue{position:absolute;left:50%;bottom:26px;z-index:2;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.5);border-radius:14px}
+  .scroll-cue i{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
+  @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+  /* scroll reveal (3D) */
+  .reveal{opacity:0;transform:perspective(1000px) translateY(46px) rotateX(16deg);transform-origin:50% 100%;transition:opacity .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+  /* tilt glare */
+  .tilt{position:relative;will-change:transform}
+  .tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),transparent 55%)}
+  .tilt.tilting::before{opacity:1}
+  .stats{position:relative;z-index:2}
+  @media (prefers-reduced-motion: reduce){.hero-copy > *,.hero-tag{animation:none;opacity:1;transform:none}.scroll-cue i{animation:none}}
+  .hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:30px}
+  .hero-card h3{font-size:1rem;color:var(--wheat);margin-bottom:16px;font-weight:700}
+  .season{display:flex;flex-direction:column;gap:12px}
+  .season div{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.15);padding:14px 16px;border-radius:12px;font-size:.96rem}
+  .season b{font-weight:700}
+  .season span{font-size:.85rem;opacity:.8}
+
+  /* stats */
+  .stats{background:#fff;border-bottom:1px solid var(--line)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:30px 20px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat strong{display:block;font-size:1.9rem;font-weight:800;color:var(--green-700)}
+  .stat span{color:var(--muted);font-size:.93rem}
+
+  section{padding:96px 0}
+  .sec-head{text-align:center;margin-bottom:52px}
+  .sec-head small{color:var(--soil);font-weight:800;letter-spacing:.14em;font-size:.82rem}
+  .sec-head h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.02em;margin:8px 0 12px;color:var(--green-900)}
+  .sec-head p{color:var(--muted);max-width:620px;margin:0 auto}
+
+  /* products */
+  .products-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .product{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px;transition:box-shadow .2s,transform .2s;transform-style:preserve-3d}
+  .product:hover{box-shadow:0 24px 50px rgba(31,58,43,.16)}
+  .product .p-icon{transform:translateZ(40px)}
+  .product h3{transform:translateZ(26px)}
+  .product .tags{transform:translateZ(16px)}
+  .p-icon{width:56px;height:56px;border-radius:14px;background:var(--green-100);display:grid;place-items:center;margin-bottom:20px}
+  .p-icon svg{width:30px;height:30px;stroke:var(--green-700);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .product h3{font-size:1.3rem;font-weight:800;margin-bottom:8px}
+  .product p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:.8rem;background:var(--cream);border:1px solid var(--line);padding:4px 10px;border-radius:999px;color:var(--green-700);font-weight:600}
+
+  /* about */
+  .about{background:var(--green-100)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about-visual{aspect-ratio:1/1;border-radius:22px;background:#fbfaf6;position:relative;overflow:hidden;box-shadow:0 20px 40px rgba(31,58,43,.15)}
+  .about-visual img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08)}
+  .about-visual .badge{position:absolute;left:24px;bottom:24px;background:#fff;padding:16px 20px;border-radius:14px;font-weight:700;color:var(--green-900);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+  .about-visual .badge small{display:block;color:var(--muted);font-weight:500;font-size:.82rem}
+  .about h2{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;color:var(--green-900);margin:8px 0 18px;letter-spacing:-.02em}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .checks{list-style:none;margin-top:24px;display:grid;gap:12px}
+  .checks li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+  .checks li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--green-700);color:#fff;display:grid;place-items:center;font-size:.85rem}
+
+  /* services */
+  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .service{padding:28px 24px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);position:relative}
+  .service .num{font-size:.85rem;font-weight:800;color:var(--soil);margin-bottom:12px}
+  .service h3{font-size:1.1rem;font-weight:800;margin-bottom:8px}
+  .service p{color:var(--muted);font-size:.93rem}
+
+  .gallery-sec{background:#fff}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .gallery figure{margin:0;position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:1/1;background:var(--green-100)}
+  .gallery figure.g-wide{grid-column:span 2;aspect-ratio:2.1/1}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .gallery figure:hover img{transform:scale(1.04)}
+  .gallery figcaption{position:absolute;left:10px;bottom:10px;background:rgba(21,42,31,.82);color:#fff;font-size:.85rem;font-weight:700;padding:6px 12px;border-radius:8px}
+  /* notice */
+  .notice{background:#fff}
+  .notice-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .board{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .board h3{padding:18px 22px;background:var(--green-900);color:#fff;font-size:1.05rem;display:flex;justify-content:space-between}
+  .board h3 a{font-size:.85rem;opacity:.75;font-weight:500}
+  .board ul{list-style:none}
+  .board li{display:flex;justify-content:space-between;gap:16px;padding:16px 22px;border-top:1px solid var(--line);font-size:.96rem}
+  .board li:first-child{border-top:0}
+  .board li span{color:var(--muted);font-size:.86rem;flex:none}
+  .pill{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:6px;margin-right:8px;background:var(--wheat);color:var(--green-900)}
+
+  /* contact */
+  .contact{background:var(--green-900);color:#fff}
+  .contact .sec-head h2{color:#fff}
+  .contact .sec-head p{color:rgba(255,255,255,.75)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:32px}
+  .info{display:grid;gap:14px}
+  .info-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:20px 22px}
+  .info-item small{display:block;color:var(--wheat);font-weight:700;font-size:.82rem;margin-bottom:4px}
+  .info-item b{font-size:1.1rem}
+  .map{border-radius:var(--radius);background:
+      linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/40px 40px,
+      linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/40px 40px,#284a37;
+    min-height:360px;display:grid;place-items:center;text-align:center;border:1px solid rgba(255,255,255,.12)}
+  .map .pin{font-size:2.4rem}
+  .map-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px!important;opacity:1!important}
+  .map-links a{background:var(--wheat);color:var(--green-900);font-weight:700;padding:10px 16px;border-radius:10px}
+  .map p{opacity:.75;font-size:.92rem;margin-top:6px}
+
+  form{background:#fff;color:var(--ink);border-radius:var(--radius);padding:28px;display:grid;gap:14px;margin-top:32px}
+  form h3{color:var(--green-900);font-weight:800}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{font-size:.85rem;font-weight:700;color:var(--muted);display:grid;gap:6px}
+  input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--cream)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--green-500);border-color:transparent}
+  textarea{min-height:110px;resize:vertical}
+  form button{background:var(--green-700);color:#fff;border:0;padding:15px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer}
+  form button:hover{background:var(--green-900)}
+  .form-msg{display:none;color:var(--green-700);font-weight:700;text-align:center}
+
+  footer{background:#152a1f;color:rgba(255,255,255,.6);padding:40px 0;font-size:.88rem}
+  footer .f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px}
+  footer b{color:#fff}
+
+  .call-fab{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--wheat);color:var(--green-900);font-weight:800;padding:14px 20px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.2);display:none}
+
+  @media (max-width:960px){
+    .hero{align-items:flex-start}
+    .hero::after{background:linear-gradient(180deg,rgba(24,46,34,.85) 0%,rgba(24,46,34,.55) 45%,rgba(24,46,34,.05) 75%)}
+    .hero-spacer{min-height:300px}
+    .hero-inner,.about-grid,.contact-grid,.notice-grid{grid-template-columns:1fr}
+    .products-grid{grid-template-columns:repeat(2,1fr)}
+    .services-grid{grid-template-columns:repeat(2,1fr)}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  }
+  @media (max-width:720px){
+    .hero::after{background:linear-gradient(180deg,rgba(24,46,34,.85) 0%,rgba(24,46,34,.6) 50%,rgba(24,46,34,.1) 80%)}
+    .hero-spacer{min-height:260px}
+    .hero-tag{display:none}
+    .scroll-cue{display:none}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .hero-photo{transform:none}
+    .nav ul,.nav-cta{display:none}
+    .menu-btn{display:block}
+    .nav ul.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--cream);padding:20px 24px;gap:18px;border-bottom:1px solid var(--line)}
+    .products-grid,.services-grid,.row{grid-template-columns:1fr}
+    section{padding:72px 0}
+    .hero-inner{padding-top:64px;padding-bottom:90px}
+    .call-fab{display:block}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <span class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e9c46a" stroke-width="2" stroke-linecap="round"><path d="M12 21V9"/><path d="M12 13c-4 0-6-3-6-7 4 0 6 3 6 7z" fill="#e9c46a"/><path d="M12 11c4 0 6-3 6-7-4 0-6 3-6 7z"/></svg>
+      </span>
+      <span class="brand"><span style="color:#d9a400">성경</span><span style="color:#1f5fbf">철강</span><span style="color:#d62828">농자재</span></span>
+    </a>
+    <button class="menu-btn" aria-label="메뉴" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
+    <ul>
+      <li><a href="#products">취급품목</a></li>
+      <li><a href="#about">회사소개</a></li>
+      <li><a href="#gallery">매장</a></li>
+      <li><a href="#services">서비스</a></li>
+      <li><a href="#notice">공지사항</a></li>
+      <li><a href="#contact">오시는 길</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">견적 문의</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <canvas id="hero3d" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">📍 영천 · 농업용자재 및 각종 철물 전문점</span>
+        <h1>튼튼한 하우스,<br><em>믿을 수 있는 자재</em>로</h1>
+        <p class="lead">비닐하우스 파이프부터 포도 비가림 자재, 관수 자재, 공구·철물, 각종 비닐까지.<br>시설 농사에 필요한 농자재 일체를 성경철강농자재에서 한 번에 준비하세요.</p>
+        <div class="btns">
+          <a href="tel:010-4074-2141" class="btn btn-wheat">📞 전화 견적</a>
+          <a href="#products" class="btn btn-ghost">취급품목 보기 →</a>
+        </div>
+      </div>
+      <div class="hero-spacer" aria-hidden="true"></div>
+    </div>
+    <div class="hero-tag" aria-hidden="true"><span></span>아치 파이프 · 도리 · 비닐까지 — 하우스 자재 일체</div>
+    <a href="#products" class="scroll-cue" aria-label="아래로 스크롤"><i></i></a>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><strong>영천</strong><span>지역 농가와 함께하는 매장</span></div>
+      <div class="stat"><strong>일체</strong><span>하우스 시설 자재</span></div>
+      <div class="stat"><strong>재단</strong><span>규격·길이 맞춤 공급</span></div>
+      <div class="stat"><strong>배달</strong><span>현장까지 직접 운송</span></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <small>PRODUCTS</small>
+        <h2>취급품목</h2>
+        <p>하우스 신축부터 보수, 관수 설비, 현장 소모품까지 시설 농사에 필요한 자재를 갖추고 있습니다.</p>
+      </div>
+      <div class="products-grid">
+        <article class="product">
+          <div class="p-icon"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M4 20V12a8 8 0 0 1 16 0v8"/><path d="M8 20v-9.5M16 20v-9.5M12 20V4"/></svg></div>
+          <h3>비닐하우스 파이프</h3>
+          <p>하우스 신축·증축·보수에 쓰는 파이프와 연결 부속을 규격별로 갖추고 있습니다. 필요한 길이에 맞춰 준비해 드립니다.</p>
+          <div class="tags"><span>아치 파이프</span><span>서까래 · 도리</span><span>기둥 파이프</span><span>연결 부속</span><span>클립 · 패드</span><span>개폐기</span></div>
+        </article>
+        <article class="product">
+          <div class="p-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5"/><path d="M5 9v11M19 9v11"/><circle cx="10" cy="15" r="1.4"/><circle cx="13" cy="15" r="1.4"/><circle cx="11.5" cy="17.6" r="1.4"/><path d="M11.5 11v2.6"/></svg></div>
+          <h3>포도 비가림 자재</h3>
+          <p>포도 비가림 시설에 필요한 골조, 비닐, 고정 자재를 한 번에 공급합니다. 과원 면적에 맞춘 수량 산출도 도와드립니다.</p>
+          <div class="tags"><span>비가림 파이프</span><span>비가림 비닐</span><span>강선 · 와이어</span><span>고정 클립</span><span>지주</span><span>덕 시설 자재</span></div>
+        </article>
+        <article class="product">
+          <div class="p-icon"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/><path d="M14.5 19.5l5 -5"/><path d="M17 14l3 3"/></svg></div>
+          <h3>관수 자재 / 공구 · 철물</h3>
+          <p>점적·스프링클러 등 물 관리 자재와 설치·수리에 쓰는 각종 공구와 철물을 함께 취급합니다.</p>
+          <div class="tags"><span>점적호스</span><span>스프링클러</span><span>PE관 · 부속</span><span>밸브 · 필터</span><span>전동 · 수공구</span><span>볼트 · 철물</span></div>
+        </article>
+        <article class="product">
+          <div class="p-icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="12" height="14" rx="6" ry="2"/><path d="M16 8h4v11a1 1 0 0 1-1 1H10"/><ellipse cx="10" cy="5" rx="6" ry="2"/></svg></div>
+          <h3>각종 비닐 / 농자재 일체</h3>
+          <p>하우스 피복 비닐부터 멀칭 비닐, 부직포, 차광망까지. 그 밖의 영농 소모품도 매장에서 바로 구매하실 수 있습니다.</p>
+          <div class="tags"><span>하우스 비닐</span><span>멀칭 비닐</span><span>보온 덮개 · 부직포</span><span>차광망 · 방충망</span><span>끈 · 테이프</span><span>영농 소모품</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <div class="about-visual">
+        <img src="images/store.webp" alt="성경철강농자재 매장 전경 수채화" loading="lazy">
+        <div class="badge">성경철강농자재<small>정직한 자재, 든든한 이웃</small></div>
+      </div>
+      <div>
+        <small style="color:var(--soil);font-weight:800;letter-spacing:.14em;font-size:.82rem">ABOUT US</small>
+        <h2>영천 농가의 하우스,<br>제대로 짓도록</h2>
+        <p>영천시에서 영업하고 있는 성경철강농자재 대표 권대형입니다. 성경철강농자재는 비닐하우스 파이프와 포도 비가림 자재를 중심으로 관수 자재, 공구·철물, 각종 비닐까지 시설 농사에 필요한 자재를 공급하는 농자재 전문점입니다.</p>
+        <p>규격과 수량을 꼼꼼히 맞춰 드리고, 현장 상황을 듣고 꼭 필요한 자재만 권해 드리는 것을 원칙으로 합니다.</p>
+        <ul class="checks">
+          <li>규격이 확실한 자재만 취급합니다</li>
+          <li>하우스·비가림 면적에 맞춰 필요한 수량을 산출해 드립니다</li>
+          <li>합리적인 가격, 대량 구매 별도 견적이 가능합니다</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="gallery-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <small>STORE</small>
+        <h2>매장 둘러보기</h2>
+        <p>경북 영천시 천문로 650 · 농업용자재 및 각종 철물 전문점</p>
+      </div>
+      <div class="gallery">
+        <figure class="g-wide"><img src="images/store-front.jpg" alt="성경농자재 매장 정면" loading="lazy"><figcaption>매장 정면</figcaption></figure>
+        <figure class="g-wide"><img src="images/warehouse.jpg" alt="성경철강농자재 창고 전경" loading="lazy"><figcaption>철강 창고 전경</figcaption></figure>
+        <figure><img src="images/pipes.jpg" alt="창고 안 비닐하우스 파이프 재고" loading="lazy"><figcaption>하우스 파이프 재고</figcaption></figure>
+        <figure><img src="images/shelves.jpg" alt="관수 자재와 철물 진열대" loading="lazy"><figcaption>관수 자재 · 철물 진열</figcaption></figure>
+        <figure><img src="images/wire.jpg" alt="강선 와이어 자재" loading="lazy"><figcaption>강선 · 와이어</figcaption></figure>
+        <figure><img src="images/ladders.jpg" alt="매장 앞 사다리와 작업대" loading="lazy"><figcaption>사다리 · 작업대</figcaption></figure>
+        <figure class="g-wide"><img src="images/pipe-bender.jpg" alt="파이프 가공 장비" loading="lazy"><figcaption>파이프 가공 장비</figcaption></figure>
+        <figure class="g-wide"><img src="images/press.jpg" alt="작업장 프레스 장비" loading="lazy"><figcaption>작업장 장비</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <small>SERVICE</small>
+        <h2>이런 서비스를 드립니다</h2>
+        <p>자재 준비는 저희에게 맡기시고 농사에만 집중하세요.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service"><div class="num">01</div><h3>자재 수량 산출</h3><p>하우스 폭·길이, 과원 면적을 알려주시면 필요한 파이프·비닐·부속 수량을 계산해 드립니다.</p></div>
+        <div class="service"><div class="num">02</div><h3>현장 배달</h3><p>길고 무거운 파이프와 비닐 롤은 농장 현장까지 직접 배달해 드립니다.</p></div>
+        <div class="service"><div class="num">03</div><h3>대량 견적</h3><p>하우스 신축, 작목반·영농법인 단위 구매는 별도 견적으로 공급합니다.</p></div>
+        <div class="service"><div class="num">04</div><h3>보수 · 교체 상담</h3><p>바람·눈 피해, 비닐 교체 시기 등 보수에 필요한 자재를 안내해 드립니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTICE -->
+  <section id="notice" class="notice">
+    <div class="wrap">
+      <div class="sec-head">
+        <small>NEWS</small>
+        <h2>공지사항 · 영농정보</h2>
+      </div>
+      <div class="notice-grid">
+        <div class="board">
+          <h3>공지사항 <a href="#notice">더보기 +</a></h3>
+          <ul>
+            <li><div><span class="pill">공지</span>연말 · 연초 영업 안내</div><span>2026.12.15</span></li>
+            <li><div>하우스 비닐 교체 시즌 사전 주문 접수</div><span>2026.12.01</span></li>
+            <li><div>포도 비가림 자재 입고 안내</div><span>2026.11.20</span></li>
+            <li><div>현장 배달 가능 지역 및 일정 안내</div><span>2026.11.05</span></li>
+          </ul>
+        </div>
+        <div class="board">
+          <h3>영농정보 <a href="#notice">더보기 +</a></h3>
+          <ul>
+            <li><div>폭설 대비 비닐하우스 점검 · 보강 요령</div><span>2026.12.10</span></li>
+            <li><div>하우스 비닐, 교체 시기 알아보는 법</div><span>2026.11.28</span></li>
+            <li><div>포도 비가림 시설 설치 전 체크리스트</div><span>2026.11.14</span></li>
+            <li><div>겨울철 관수 배관 동파 예방하기</div><span>2026.10.30</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <small style="color:var(--wheat)">CONTACT</small>
+        <h2>오시는 길 · 문의</h2>
+        <p>궁금한 점은 전화나 아래 문의 양식으로 편하게 연락 주세요.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="info">
+          <div class="info-item"><small>매장 전화</small><b><a href="tel:054-333-1150">054-333-1150</a></b></div>
+          <div class="info-item"><small>대표 휴대폰 (대표 권대형)</small><b><a href="tel:010-4074-2141">010-4074-2141</a></b></div>
+          <div class="info-item"><small>주소</small><b>경상북도 영천시 천문로 650</b></div>
+          <div class="info-item"><small>방문 안내</small><b>방문 전 전화 주시면 재고와 상차를 미리 준비해 드립니다</b></div>
+          <div class="info-item"><small>주차 · 상차</small><b>매장 앞 화물차 주차 및 상차 가능</b></div>
+        </div>
+        <div class="map">
+          <div>
+            <div class="pin">📍</div>
+            <b>성경철강농자재</b>
+            <p>경상북도 영천시 천문로 650</p><p class="map-links"><a href="https://map.naver.com/p/search/경상북도 영천시 천문로 650" target="_blank" rel="noopener">네이버 지도로 보기</a><a href="https://map.kakao.com/?q=경상북도 영천시 천문로 650" target="_blank" rel="noopener">카카오맵으로 보기</a></p>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="event.preventDefault();this.querySelector('.form-msg').style.display='block';this.reset();">
+        <h3>견적 · 상담 문의</h3>
+        <div class="row">
+          <label>성함<input required placeholder="홍길동"></label>
+          <label>연락처<input required type="tel" placeholder="010-0000-0000"></label>
+        </div>
+        <div class="row">
+          <label>문의 품목
+            <select>
+              <option>비닐하우스 파이프</option><option>포도 비가림 자재</option><option>관수 자재</option>
+              <option>공구 · 철물</option><option>각종 비닐</option><option>기타 농자재</option>
+            </select>
+          </label>
+          <label>규모 · 규격<input placeholder="예: 폭 7m × 길이 60m, 3동"></label>
+        </div>
+        <label>문의 내용<textarea placeholder="필요한 자재, 수량, 배달 희망 여부 등을 적어주세요."></textarea></label>
+        <button type="submit">문의 보내기</button>
+        <p class="form-msg">문의가 접수되었습니다. 빠르게 연락드리겠습니다.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap f">
+    <div><b>성경철강농자재</b><br>대표 권대형</div>
+    <div>경상북도 영천시 천문로 650 · T. 054-333-1150 · H. 010-4074-2141<br>© 2026 성경철강농자재. All rights reserved.</div>
+  </div>
+</footer>
+
+<a href="tel:010-4074-2141" class="call-fab">📞 전화하기</a>
+
+<script src="js/three.min.js"></script>
+<script src="js/hero3d.js"></script>
+<script src="js/effects.js"></script>
+</body>
+</html>
