@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sk.podo.ne.kr/sitemap.xml
