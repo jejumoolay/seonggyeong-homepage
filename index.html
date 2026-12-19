@@ -167,7 +167,20 @@
   textarea{min-height:110px;resize:vertical}
   form button{background:var(--green-700);color:#fff;border:0;padding:15px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer}
   form button:hover{background:var(--green-900)}
-  .form-msg{display:none;color:var(--green-700);font-weight:700;text-align:center}
+  .form-hint{font-size:.86rem;color:var(--muted);text-align:center;margin-top:-4px}
+  .form-result{display:none;background:var(--green-100);border:1px solid #cfe0cc;border-radius:12px;padding:18px;gap:12px}
+  .form-result.show{display:grid}
+  .res-title{font-weight:800;color:var(--green-900);font-size:1.05rem}
+  .res-sub{font-size:.9rem;color:var(--muted);margin-top:-4px}
+  .res-sub b{color:var(--green-900)}
+  .res-preview{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:inherit;font-size:.94rem;line-height:1.6;color:var(--ink);white-space:pre-wrap;word-break:break-word;user-select:all;-webkit-user-select:all}
+  .res-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .res-actions button,.res-actions a{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:10px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;border:0;text-align:center}
+  .res-actions .btn-copy{background:var(--green-700);color:#fff}
+  .res-actions .btn-copy:hover{background:var(--green-900)}
+  .res-actions .btn-copy.copied,.res-actions .btn-copy.copied:hover{background:var(--green-900)}
+  .res-actions .btn-call{background:var(--wheat);color:var(--green-900);flex:1}
+  @media (max-width:720px){.res-actions{flex-direction:column}.res-actions .btn-call{flex:none}}
 
   footer{background:#152a1f;color:rgba(255,255,255,.6);padding:40px 0;font-size:.88rem}
   footer .f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px}
@@ -405,24 +418,33 @@
         </div>
       </div>
 
-      <form onsubmit="event.preventDefault();this.querySelector('.form-msg').style.display='block';this.reset();">
+      <form id="inquiry-form">
         <h3>견적 · 상담 문의</h3>
         <div class="row">
-          <label>성함<input required placeholder="홍길동"></label>
-          <label>연락처<input required type="tel" placeholder="010-0000-0000"></label>
+          <label>성함<input id="inq-name" name="name" required placeholder="홍길동" autocomplete="name"></label>
+          <label>연락처<input id="inq-phone" name="phone" required type="tel" placeholder="010-0000-0000" autocomplete="tel"></label>
         </div>
         <div class="row">
           <label>문의 품목
-            <select>
+            <select id="inq-item" name="item">
               <option>비닐하우스 파이프</option><option>포도 비가림 자재</option><option>관수 자재</option>
               <option>공구 · 철물</option><option>각종 비닐</option><option>기타 농자재</option>
             </select>
           </label>
-          <label>규모 · 규격<input placeholder="예: 폭 7m × 길이 60m, 3동"></label>
+          <label>규모 · 규격<input id="inq-size" name="size" placeholder="예: 폭 7m × 길이 60m, 3동"></label>
         </div>
-        <label>문의 내용<textarea placeholder="필요한 자재, 수량, 배달 희망 여부 등을 적어주세요."></textarea></label>
-        <button type="submit">문의 보내기</button>
-        <p class="form-msg">문의가 접수되었습니다. 빠르게 연락드리겠습니다.</p>
+        <label>문의 내용<textarea id="inq-msg" name="message" placeholder="필요한 자재, 수량, 배달 희망 여부 등을 적어주세요."></textarea></label>
+        <button type="submit">📱 문자로 문의 보내기</button>
+        <p class="form-hint">입력하신 내용이 대표님 휴대폰(010-4074-2141)으로 보내는 문자에 담깁니다. 버튼을 누르면 문자 앱이 열리고, 문자 앱에서 <b>전송</b>을 눌러 주셔야 접수됩니다.</p>
+        <div class="form-result" id="inq-result" aria-live="polite">
+          <p class="res-title">📱 문자 앱이 열렸어요!</p>
+          <p class="res-sub">문자 앱에서 <b>[전송]</b> 버튼을 눌러 주셔야 접수됩니다. 문자 앱이 열리지 않으면(PC 등) 아래 내용을 복사해서 010-4074-2141로 보내주세요.</p>
+          <pre class="res-preview" id="inq-preview"></pre>
+          <div class="res-actions">
+            <button type="button" class="btn-copy" id="inq-copy">내용 복사</button>
+            <a class="btn-call" href="tel:01040742141">📞 전화 걸기 (010-4074-2141)</a>
+          </div>
+        </div>
       </form>
     </div>
   </section>
@@ -440,5 +462,82 @@
 <script src="js/three.min.js"></script>
 <script src="js/hero3d.js"></script>
 <script src="js/effects.js"></script>
+<script>
+/* 성경철강농자재 — 견적·상담 문의: 입력 내용을 문자 앱(sms:)으로 보내기 */
+(function () {
+  'use strict';
+  var PHONE = '01040742141';
+  var form = document.getElementById('inquiry-form');
+  if (!form) return;
+  var result = document.getElementById('inq-result');
+  var preview = document.getElementById('inq-preview');
+  var copyBtn = document.getElementById('inq-copy');
+  var lastBody = '';
+
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? String(el.value || '').trim() : '';
+  }
+
+  function buildBody() {
+    var lines = ['[성경철강농자재 문의]'];
+    lines.push('성함: ' + val('inq-name'));
+    lines.push('연락처: ' + val('inq-phone'));
+    var item = val('inq-item'); if (item) lines.push('문의 품목: ' + item);
+    var size = val('inq-size'); if (size) lines.push('규모·규격: ' + size);
+    var msg = val('inq-msg'); if (msg) lines.push('문의 내용: ' + msg);
+    return lines.join('\n');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var body = buildBody();
+    lastBody = body;
+    preview.textContent = body;
+    result.classList.add('show');
+    copyBtn.textContent = '내용 복사';
+    copyBtn.classList.remove('copied');
+    /* iOS는 &body=, 그 밖(Android 등)은 ?body= */
+    var ua = navigator.userAgent || '';
+    var isIOS = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var smsHref = 'sms:' + PHONE + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(body);
+    window.location.href = smsHref;
+  });
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    done(ok);
+  }
+
+  copyBtn.addEventListener('click', function () {
+    var text = lastBody || preview.textContent || '';
+    function done(ok) {
+      copyBtn.textContent = ok ? '✓ 복사했어요' : '복사가 안 되면 내용을 길게 눌러 선택해 주세요';
+      copyBtn.classList.toggle('copied', ok);
+      clearTimeout(copyBtn._t);
+      copyBtn._t = setTimeout(function () {
+        copyBtn.textContent = '내용 복사';
+        copyBtn.classList.remove('copied');
+      }, 2200);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
+})();
+</script>
 </body>
 </html>
