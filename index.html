@@ -175,12 +175,12 @@
   .res-sub b{color:var(--green-900)}
   .res-preview{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:inherit;font-size:.94rem;line-height:1.6;color:var(--ink);white-space:pre-wrap;word-break:break-word;user-select:all;-webkit-user-select:all}
   .res-actions{display:flex;gap:10px;flex-wrap:wrap}
-  .res-actions button,.res-actions a{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:10px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;border:0;text-align:center}
+  .res-actions button,.res-actions a{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border-radius:10px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;border:0;text-align:center;white-space:nowrap;flex:none}
   .res-actions .btn-copy{background:var(--green-700);color:#fff}
   .res-actions .btn-copy:hover{background:var(--green-900)}
   .res-actions .btn-copy.copied,.res-actions .btn-copy.copied:hover{background:var(--green-900)}
-  .res-actions .btn-call{background:var(--wheat);color:var(--green-900);flex:1}
-  @media (max-width:720px){.res-actions{flex-direction:column}.res-actions .btn-call{flex:none}}
+  .res-actions .btn-call{background:var(--wheat);color:var(--green-900);flex:1 0 auto}
+  @media (max-width:720px){.res-actions{flex-direction:column}.res-actions button,.res-actions a{width:100%}}
 
   footer{background:#152a1f;color:rgba(255,255,255,.6);padding:40px 0;font-size:.88rem}
   footer .f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px}
@@ -434,10 +434,10 @@
           <label>규모 · 규격<input id="inq-size" name="size" placeholder="예: 폭 7m × 길이 60m, 3동"></label>
         </div>
         <label>문의 내용<textarea id="inq-msg" name="message" placeholder="필요한 자재, 수량, 배달 희망 여부 등을 적어주세요."></textarea></label>
-        <button type="submit">📱 문자로 문의 보내기</button>
+        <button type="submit">💬 문자로 문의 보내기</button>
         <p class="form-hint">입력하신 내용이 대표님 휴대폰(010-4074-2141)으로 보내는 문자에 담깁니다. 버튼을 누르면 문자 앱이 열리고, 문자 앱에서 <b>전송</b>을 눌러 주셔야 접수됩니다.</p>
         <div class="form-result" id="inq-result" aria-live="polite">
-          <p class="res-title">📱 문자 앱이 열렸어요!</p>
+          <p class="res-title">💬 문자 앱이 열렸어요!</p>
           <p class="res-sub">문자 앱에서 <b>[전송]</b> 버튼을 눌러 주셔야 접수됩니다. 문자 앱이 열리지 않으면(PC 등) 아래 내용을 복사해서 010-4074-2141로 보내주세요.</p>
           <pre class="res-preview" id="inq-preview"></pre>
           <div class="res-actions">
