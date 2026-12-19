@@ -219,14 +219,15 @@
   .map-links a{background:var(--wheat);color:var(--green-900);font-weight:700;padding:10px 16px;border-radius:10px}
   .map p{opacity:.75;font-size:.92rem;margin-top:6px}
 
-  form{background:#fff;color:var(--ink);border-radius:var(--radius);padding:28px;display:grid;gap:14px;margin-top:32px}
+  form{background:#fff;color:var(--ink);border-radius:var(--radius);padding:28px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:32px;min-width:0}
+  form > *{min-width:0}
   form h3{color:var(--green-900);font-weight:800}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  label{font-size:.85rem;font-weight:700;color:var(--muted);display:grid;gap:6px}
-  input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--cream)}
+  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
+  label{font-size:.85rem;font-weight:700;color:var(--muted);display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+  input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--cream);width:100%;min-width:0;max-width:100%}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--green-500);border-color:transparent}
   textarea{min-height:110px;resize:vertical}
-  form button{background:var(--green-700);color:#fff;border:0;padding:15px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer}
+  form button{background:var(--green-700);color:#fff;border:0;padding:15px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;width:100%;min-width:0;max-width:100%}
   form button:hover{background:var(--green-900)}
   .form-hint{font-size:.86rem;color:var(--muted);text-align:center;margin-top:-4px}
   .form-result{display:none;background:var(--green-100);border:1px solid #cfe0cc;border-radius:12px;padding:18px;gap:12px}
@@ -241,7 +242,7 @@
   .res-actions .btn-copy:hover{background:var(--green-900)}
   .res-actions .btn-copy.copied,.res-actions .btn-copy.copied:hover{background:var(--green-900)}
   .res-actions .btn-call{background:var(--wheat);color:var(--green-900);flex:1 0 auto}
-  @media (max-width:720px){.res-actions{flex-direction:column}.res-actions button,.res-actions a{width:100%}}
+  @media (max-width:720px){.res-actions{flex-direction:column}.res-actions button,.res-actions a{width:100%;white-space:normal;line-height:1.35}}
 
   footer{background:#152a1f;color:rgba(255,255,255,.6);padding:40px 0;font-size:.88rem}
   footer .f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px}
@@ -253,7 +254,8 @@
     .hero{align-items:flex-start}
     .hero::after{background:linear-gradient(180deg,rgba(24,46,34,.85) 0%,rgba(24,46,34,.55) 45%,rgba(24,46,34,.05) 75%)}
     .hero-spacer{min-height:300px}
-    .hero-inner,.about-grid,.contact-grid,.notice-grid{grid-template-columns:1fr}
+    .hero-inner,.about-grid,.contact-grid,.notice-grid{grid-template-columns:minmax(0,1fr)}
+    .contact-grid > *{min-width:0}
     .products-grid{grid-template-columns:repeat(2,1fr)}
     .services-grid{grid-template-columns:repeat(2,1fr)}
     .stats-grid{grid-template-columns:repeat(2,1fr)}
@@ -271,10 +273,12 @@
     .nav ul,.nav-cta{display:none}
     .menu-btn{display:block}
     .nav ul.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--cream);padding:20px 24px;gap:18px;border-bottom:1px solid var(--line)}
-    .products-grid,.services-grid,.row{grid-template-columns:1fr}
+    .products-grid,.services-grid{grid-template-columns:minmax(0,1fr)}
+    .row{grid-template-columns:minmax(0,1fr)}
     section{padding:72px 0}
     .hero-inner{padding-top:64px;padding-bottom:90px}
     .call-fab{display:block}
+    footer{padding-bottom:104px}
   }
 </style>
 </head>
