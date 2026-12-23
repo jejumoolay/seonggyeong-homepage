@@ -193,13 +193,21 @@
   .notice{background:#fff}
   .notice-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
   .board{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .board h3{padding:18px 22px;background:var(--green-900);color:#fff;font-size:1.05rem;display:flex;justify-content:space-between}
+  .board h3{padding:18px 22px;background:var(--green-900);color:#fff;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center}
   .board h3 a{font-size:.85rem;opacity:.75;font-weight:500}
+  .board h3 a:hover{opacity:1}
   .board ul{list-style:none}
-  .board li{display:flex;justify-content:space-between;gap:16px;padding:16px 22px;border-top:1px solid var(--line);font-size:.96rem}
+  .board li{border-top:1px solid var(--line);font-size:.96rem}
   .board li:first-child{border-top:0}
-  .board li span{color:var(--muted);font-size:.86rem;flex:none}
+  .board li a{display:flex;justify-content:space-between;gap:16px;padding:16px 22px;align-items:center;transition:background .15s,color .15s}
+  .board li a:hover{background:var(--cream);color:var(--green-700)}
+  .board li .ttl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .board li .date{color:var(--muted);font-size:.86rem;flex:none;white-space:nowrap}
+  .board li.board-empty{padding:22px 22px;color:var(--muted);font-size:.92rem}
   .pill{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:6px;margin-right:8px;background:var(--wheat);color:var(--green-900)}
+  .notice-foot{display:flex;justify-content:flex-end;margin-top:18px}
+  .admin-shortcut{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:999px;transition:color .2s,border-color .2s}
+  .admin-shortcut:hover{color:var(--green-700);border-color:var(--green-500)}
 
   /* contact */
   .contact{background:var(--green-900);color:#fff}
@@ -275,6 +283,7 @@
     .nav ul.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--cream);padding:20px 24px;gap:18px;border-bottom:1px solid var(--line)}
     .products-grid,.services-grid{grid-template-columns:minmax(0,1fr)}
     .row{grid-template-columns:minmax(0,1fr)}
+    .notice-foot{justify-content:flex-start}
     section{padding:72px 0}
     .hero-inner{padding-top:64px;padding-bottom:90px}
     .call-fab{display:block}
@@ -437,23 +446,20 @@
       </div>
       <div class="notice-grid">
         <div class="board">
-          <h3>공지사항 <a href="#notice">더보기 +</a></h3>
-          <ul>
-            <li><div><span class="pill">공지</span>연말 · 연초 영업 안내</div><span>2026.12.15</span></li>
-            <li><div>하우스 비닐 교체 시즌 사전 주문 접수</div><span>2026.12.01</span></li>
-            <li><div>포도 비가림 자재 입고 안내</div><span>2026.11.20</span></li>
-            <li><div>현장 배달 가능 지역 및 일정 안내</div><span>2026.11.05</span></li>
+          <h3>공지사항 <a href="board.html">전체 보기 +</a></h3>
+          <ul id="home-notice">
+            <li class="board-empty">공지사항을 불러오는 중입니다…</li>
           </ul>
         </div>
         <div class="board">
-          <h3>영농정보 <a href="#notice">더보기 +</a></h3>
-          <ul>
-            <li><div>폭설 대비 비닐하우스 점검 · 보강 요령</div><span>2026.12.10</span></li>
-            <li><div>하우스 비닐, 교체 시기 알아보는 법</div><span>2026.11.28</span></li>
-            <li><div>포도 비가림 시설 설치 전 체크리스트</div><span>2026.11.14</span></li>
-            <li><div>겨울철 관수 배관 동파 예방하기</div><span>2026.10.30</span></li>
+          <h3>영농정보 <a href="board.html">전체 보기 +</a></h3>
+          <ul id="home-farming">
+            <li class="board-empty">영농정보를 불러오는 중입니다…</li>
           </ul>
         </div>
+      </div>
+      <div class="notice-foot">
+        <a class="admin-shortcut" href="admin.html" rel="nofollow">🔒 관리자</a>
       </div>
     </div>
   </section>
@@ -527,6 +533,38 @@
 <script src="js/three.min.js"></script>
 <script src="js/hero3d.js"></script>
 <script src="js/effects.js"></script>
+<script>
+/* 성경철강농자재 — 공지사항 · 영농정보: Supabase 게시판 최신 글 4줄씩 보여주기 */
+(function () {
+  'use strict';
+  var SB_URL = 'https://nqmzjadlypbkbvjeoywb.supabase.co';
+  var SB_KEY = 'sb_publishable_yhX9haGE7ByLqw9c2uyg4g_W3s9twjT';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function pad(n) { return ('0' + n).slice(-2); }
+  function fmtDate(iso) { var d = new Date(iso); if (isNaN(d.getTime())) return ''; return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()); }
+  function loadBoard(cat, ulId, pillHtml) {
+    var ul = document.getElementById(ulId);
+    if (!ul) return;
+    var q = 'sk_posts?category=eq.' + cat + '&select=id,category,title,created_at&order=created_at.desc,id.desc&limit=4';
+    fetch(SB_URL + '/rest/v1/' + q, { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (rows) {
+        if (!rows || !rows.length) {
+          ul.innerHTML = '<li class="board-empty">아직 등록된 글이 없습니다.</li>';
+          return;
+        }
+        ul.innerHTML = rows.map(function (p) {
+          return '<li><a href="board.html#post/' + encodeURIComponent(p.id) + '"><span class="ttl">' + pillHtml + esc(p.title) + '</span><span class="date">' + esc(fmtDate(p.created_at)) + '</span></a></li>';
+        }).join('');
+      })
+      .catch(function () {
+        ul.innerHTML = '<li class="board-empty">글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</li>';
+      });
+  }
+  loadBoard('notice', 'home-notice', '<span class="pill">공지</span>');
+  loadBoard('farming', 'home-farming', '');
+})();
+</script>
 <script>
 /* 성경철강농자재 — 견적·상담 문의: 입력 내용을 문자 앱(sms:)으로 보내기 */
 (function () {
