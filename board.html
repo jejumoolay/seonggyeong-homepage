@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>공지사항 · 영농정보 | 성경철강농자재</title>
-<meta name="description" content="영천 성경철강농자재의 공지사항과 계절에 맞는 영농정보를 전해 드립니다. 비닐하우스 파이프, 포도 비가림 자재, 관수 자재, 각종 비닐. 경북 영천시 천문로 650, T. 054-333-1150.">
-<meta name="keywords" content="성경철강농자재, 성경농자재, 영천 농자재, 공지사항, 영농정보, 비닐하우스 파이프, 포도 비가림 자재, 관수 자재">
+<title>공지사항 · 영농정보 · 실적사진 | 성경철강농자재</title>
+<meta name="description" content="영천 성경철강농자재의 공지사항과 계절에 맞는 영농정보, 그리고 하우스·포도 비가림 시공·납품 실적사진을 전해 드립니다. 경북 영천시 천문로 650, T. 054-333-1150.">
+<meta name="keywords" content="성경철강농자재, 성경농자재, 영천 농자재, 공지사항, 영농정보, 실적사진, 시공사례, 비닐하우스 파이프, 포도 비가림 자재, 관수 자재">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://sk.podo.ne.kr/board.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="성경철강농자재">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="공지사항 · 영농정보 | 성경철강농자재">
-<meta property="og:description" content="영천 성경철강농자재의 공지사항과 계절에 맞는 영농정보를 전해 드립니다.">
+<meta property="og:title" content="공지사항 · 영농정보 · 실적사진 | 성경철강농자재">
+<meta property="og:description" content="영천 성경철강농자재의 공지사항·영농정보와 하우스·포도 비가림 시공·납품 실적사진.">
 <meta property="og:url" content="https://sk.podo.ne.kr/board.html">
 <meta property="og:image" content="https://sk.podo.ne.kr/images/store-front.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -71,6 +71,8 @@
   .pill{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:6px;line-height:1.5}
   .pill.notice{background:var(--wheat);color:var(--green-900)}
   .pill.farming{background:var(--green-100);color:var(--green-700)}
+  .pill.portfolio{background:var(--green-700);color:#fff}
+  .pcard .meta .pcount{font-size:.78rem;color:var(--green-700);font-weight:700}
   .pcard h3{font-size:1.1rem;font-weight:800;color:var(--green-900);line-height:1.45;word-break:break-word}
   .pcard .ex{color:var(--muted);font-size:.92rem;margin-top:5px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
   .pcard .date{flex:none;color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
@@ -84,6 +86,20 @@
   .photos{display:grid;gap:14px;margin-bottom:22px}
   .photos img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(31,58,43,.12)}
   .post-body{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px;font-size:1.03rem;line-height:1.95;white-space:pre-wrap;word-break:break-word}
+  .post-sum{background:#fff;border-left:4px solid var(--wheat);border-radius:0 12px 12px 0;padding:14px 18px;font-size:1.02rem;font-weight:600;color:var(--green-900);margin-bottom:20px;line-height:1.6;word-break:break-word}
+  .pv{position:relative;background:#12251a;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px rgba(31,58,43,.14)}
+  .pv-frame{position:relative}
+  .pv-main{display:block;width:100%;max-height:620px;object-fit:contain;background:#12251a}
+  .pv-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(18,37,26,.58);color:#fff;font-size:1.7rem;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:2;padding:0 0 4px}
+  .pv-arrow:hover{background:rgba(18,37,26,.92)}
+  .pv-arrow.prev{left:12px}
+  .pv-arrow.next{right:12px}
+  .pv-count{position:absolute;top:12px;left:12px;background:rgba(18,37,26,.72);color:#fff;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+  .pv-thumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;background:#12251a}
+  .pv-thumbs button{width:58px;height:58px;padding:0;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.35);background:#12251a;cursor:pointer;opacity:.72;transition:opacity .15s,border-color .15s}
+  .pv-thumbs button.on{border-color:var(--wheat);opacity:1}
+  .pv-thumbs button:hover{opacity:1}
+  .pv-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
   .updated{font-size:.8rem;color:var(--muted);margin-top:10px;text-align:right}
   .detail-foot{display:flex;justify-content:center;margin-top:34px}
   .btn-outline{display:inline-flex;align-items:center;justify-content:center;padding:13px 30px;border-radius:12px;border:1.5px solid var(--green-700);color:var(--green-700);font-weight:700;font-size:.96rem}
@@ -111,6 +127,9 @@
     .pcard .meta .mdate{display:inline}
     .pcard .ex{display:none}
     .post-body{padding:20px 18px;font-size:.99rem}
+    .pv-main{max-height:56vh}
+    .pv-arrow{width:36px;height:36px;font-size:1.5rem}
+    .pv-thumbs button{width:48px;height:48px}
     .call-fab{display:block}
     footer{padding-bottom:104px}
   }
@@ -128,7 +147,7 @@
     <ul>
       <li><a href="index.html#products">취급품목</a></li>
       <li><a href="index.html#about">회사소개</a></li>
-      <li><a href="index.html#gallery">매장</a></li>
+      <li><a href="index.html#portfolio">실적사진</a></li>
       <li><a href="index.html#services">서비스</a></li>
       <li><a href="board.html" class="on">공지사항</a></li>
       <li><a href="index.html#contact">오시는 길</a></li>
@@ -139,9 +158,9 @@
 
 <div class="page-head">
   <div class="wrap">
-    <span class="eyebrow">NOTICE &amp; FARMING</span>
-    <h1>공지사항 · 영농정보</h1>
-    <p>매장 소식과 휴무·입고 안내, 그리고 계절에 맞는 영농정보를 전해 드립니다.</p>
+    <span class="eyebrow">NOTICE &amp; FARMING &amp; PORTFOLIO</span>
+    <h1>공지사항 · 영농정보 · 실적사진</h1>
+    <p>매장 소식과 휴무·입고 안내, 계절에 맞는 영농정보, 그리고 하우스·비가림 시공·납품 실적사진을 전해 드립니다.</p>
   </div>
 </div>
 
@@ -152,6 +171,7 @@
       <div class="tabs" role="tablist">
         <button type="button" class="tab on" role="tab" aria-selected="true" data-cat="notice">공지사항<span class="cnt" id="cnt-notice">0</span></button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-cat="farming">영농정보<span class="cnt" id="cnt-farming">0</span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-cat="portfolio">실적사진<span class="cnt" id="cnt-portfolio">0</span></button>
       </div>
       <div id="postList" class="plist"><div class="empty">불러오는 중입니다…</div></div>
     </section>
@@ -182,10 +202,11 @@
   'use strict';
   var SB_URL = 'https://nqmzjadlypbkbvjeoywb.supabase.co';
   var SB_KEY = 'sb_publishable_yhX9haGE7ByLqw9c2uyg4g_W3s9twjT';
-  var CATS = { notice: '공지사항', farming: '영농정보' };
+  var CATS = { notice: '공지사항', farming: '영농정보', portfolio: '실적사진' };
   var posts = [];
   var activeCat = 'notice';
   var loading = false;
+  var pv = null;
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
@@ -201,13 +222,25 @@
   if (location.hash === '#admin') { location.replace('admin.html'); return; }
 
   function catPill(cat) {
-    return '<span class="pill ' + (cat === 'farming' ? 'farming' : 'notice') + '">' + esc(CATS[cat] || cat) + '</span>';
+    var cls = cat === 'farming' ? 'farming' : (cat === 'portfolio' ? 'portfolio' : 'notice');
+    return '<span class="pill ' + cls + '">' + esc(CATS[cat] || cat) + '</span>';
   }
   function excerpt(body) { return String(body || '').replace(/\s+/g, ' ').trim().slice(0, 120); }
+  function cardSum(p) { return (p.summary && String(p.summary).trim()) ? String(p.summary).trim() : excerpt(p.body); }
 
   function renderCounts() {
     $('cnt-notice').textContent = String(posts.filter(function (p) { return p.category === 'notice'; }).length);
     $('cnt-farming').textContent = String(posts.filter(function (p) { return p.category === 'farming'; }).length);
+    $('cnt-portfolio').textContent = String(posts.filter(function (p) { return p.category === 'portfolio'; }).length);
+  }
+  function setActiveTab(cat) {
+    if (!CATS[cat]) cat = 'notice';
+    activeCat = cat;
+    document.querySelectorAll('.tab').forEach(function (x) {
+      var on = x.getAttribute('data-cat') === cat;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
   }
 
   function renderList() {
@@ -218,12 +251,14 @@
       return;
     }
     box.innerHTML = rows.map(function (p) {
-      var img = (p.image_urls && p.image_urls.length) ? '<div class="thumb"><img src="' + esc(p.image_urls[0]) + '" alt="' + esc(p.title) + '" loading="lazy"></div>' : '';
+      var n = (p.image_urls || []).length;
+      var img = n ? '<div class="thumb"><img src="' + esc(p.image_urls[0]) + '" alt="' + esc(p.title) + '" loading="lazy"></div>' : '';
+      var cnt = (p.category === 'portfolio' && n) ? '<span class="pcount">📷 ' + n + '</span>' : '';
       return '<a class="pcard' + (img ? '' : ' noimg') + '" href="#post/' + encodeURIComponent(p.id) + '" data-id="' + esc(p.id) + '">' +
         img +
-        '<div class="txt"><div class="meta">' + catPill(p.category) + '<span>' + esc(p.author || '관리자') + '</span><span class="mdate">' + esc(fmtDate(p.created_at)) + '</span></div>' +
+        '<div class="txt"><div class="meta">' + catPill(p.category) + '<span>' + esc(p.author || '관리자') + '</span><span class="mdate">' + esc(fmtDate(p.created_at)) + '</span>' + cnt + '</div>' +
         '<h3>' + esc(p.title) + '</h3>' +
-        '<p class="ex">' + esc(excerpt(p.body)) + '</p></div>' +
+        '<p class="ex">' + esc(cardSum(p)) + '</p></div>' +
         '<span class="date">' + esc(fmtDate(p.created_at)) + '</span></a>';
     }).join('');
   }
@@ -231,7 +266,7 @@
   function loadList() {
     loading = true;
     $('postList').innerHTML = '<div class="empty">불러오는 중입니다…</div>';
-    return sbGet('sk_posts?select=id,category,author,title,body,image_urls,created_at,updated_at&order=created_at.desc,id.desc')
+    return sbGet('sk_posts?select=id,category,author,title,summary,body,image_urls,created_at,updated_at&order=created_at.desc,id.desc')
       .then(function (rows) {
         posts = rows || [];
         loading = false;
@@ -244,13 +279,47 @@
       });
   }
 
+  function renderPv() {
+    if (!pv) return;
+    var multi = pv.imgs.length > 1;
+    $('postPhotos').innerHTML =
+      '<div class="pv"><div class="pv-frame">' +
+      '<img class="pv-main" src="' + esc(pv.imgs[pv.idx]) + '" alt="' + esc(pv.title) + ' 사진 ' + (pv.idx + 1) + '">' +
+      (multi ? '<span class="pv-count">' + (pv.idx + 1) + ' / ' + pv.imgs.length + '</span>' +
+        '<button type="button" class="pv-arrow prev" data-pv="-1" aria-label="이전 사진">‹</button>' +
+        '<button type="button" class="pv-arrow next" data-pv="1" aria-label="다음 사진">›</button>' : '') +
+      '</div>' +
+      (multi ? '<div class="pv-thumbs">' + pv.imgs.map(function (u, i) {
+        return '<button type="button" class="' + (i === pv.idx ? 'on' : '') + '" data-ph="' + i + '" aria-label="사진 ' + (i + 1) + ' 보기"><img src="' + esc(u) + '" alt=""></button>';
+      }).join('') + '</div>' : '') +
+      '</div>';
+  }
+  $('postPhotos').addEventListener('click', function (e) {
+    if (!pv) return;
+    var n = pv.imgs.length;
+    if (n < 2) return;
+    var a = e.target.closest('[data-pv]');
+    if (a) { pv.idx = (pv.idx + Number(a.getAttribute('data-pv')) + n) % n; renderPv(); return; }
+    var t = e.target.closest('[data-ph]');
+    if (t) { pv.idx = Number(t.getAttribute('data-ph')); renderPv(); }
+  });
+
   function renderPost(p) {
+    var sum = (p.summary && String(p.summary).trim()) ? String(p.summary).trim() : '';
     $('postHead').innerHTML =
       '<div class="post-meta">' + catPill(p.category) + '<span>' + esc(p.author || '관리자') + '</span><span>' + esc(fmtDate(p.created_at)) + '</span></div>' +
-      '<h1 class="post-title">' + esc(p.title) + '</h1>';
-    $('postPhotos').innerHTML = (p.image_urls || []).map(function (u, i) {
-      return '<img src="' + esc(u) + '" alt="' + esc(p.title) + ' 사진 ' + (i + 1) + '" loading="lazy">';
-    }).join('');
+      '<h1 class="post-title">' + esc(p.title) + '</h1>' +
+      (sum ? '<p class="post-sum">' + esc(sum) + '</p>' : '');
+    var imgs = p.image_urls || [];
+    if (imgs.length && p.category === 'portfolio') {
+      pv = { imgs: imgs, idx: 0, title: p.title };
+      renderPv();
+    } else {
+      pv = null;
+      $('postPhotos').innerHTML = imgs.map(function (u, i) {
+        return '<img src="' + esc(u) + '" alt="' + esc(p.title) + ' 사진 ' + (i + 1) + '" loading="lazy">';
+      }).join('');
+    }
     $('postBody').textContent = p.body || '';
     if (p.updated_at && fmtDate(p.updated_at) !== fmtDate(p.created_at)) {
       $('postUpdated').textContent = fmtDate(p.updated_at) + ' 수정';
@@ -263,21 +332,24 @@
   function showList() {
     $('postView').hidden = true;
     $('listView').hidden = false;
-    document.title = '공지사항 · 영농정보 | 성경철강농자재';
+    pv = null;
+    document.title = '공지사항 · 영농정보 · 실적사진 | 성경철강농자재';
     window.scrollTo(0, 0);
     if (!loading && !posts.length) loadList();
+    else if (posts.length) renderList();
   }
 
   function showPost(id) {
     $('listView').hidden = true;
     $('postView').hidden = false;
+    pv = null;
     $('postHead').innerHTML = '<p class="post-meta">불러오는 중입니다…</p>';
     $('postPhotos').innerHTML = ''; $('postBody').textContent = ''; $('postUpdated').textContent = '';
     window.scrollTo(0, 0);
 
     var local = posts.filter(function (p) { return String(p.id) === String(id); })[0];
-    if (local) { renderPost(local); if (CATS[local.category]) activeCat = local.category; return; }
-    sbGet('sk_posts?id=eq.' + encodeURIComponent(id) + '&select=id,category,author,title,body,image_urls,created_at,updated_at&limit=1')
+    if (local) { renderPost(local); if (CATS[local.category]) setActiveTab(local.category); return; }
+    sbGet('sk_posts?id=eq.' + encodeURIComponent(id) + '&select=id,category,author,title,summary,body,image_urls,created_at,updated_at&limit=1')
       .then(function (rows) {
         if (!rows || !rows.length) {
           $('postHead').innerHTML = '<h1 class="post-title">글을 찾을 수 없습니다</h1>';
@@ -286,7 +358,7 @@
           return;
         }
         renderPost(rows[0]);
-        if (CATS[rows[0].category]) activeCat = rows[0].category;
+        if (CATS[rows[0].category]) setActiveTab(rows[0].category);
       })
       .catch(function () {
         $('postHead').innerHTML = '<h1 class="post-title">글을 불러오지 못했습니다</h1>';
@@ -296,17 +368,17 @@
 
   function route() {
     var m = /^#post\/(\d+)$/.exec(location.hash || '');
-    if (m) showPost(m[1]); else showList();
+    if (m) { showPost(m[1]); return; }
+    var c = /^#(notice|farming|portfolio)$/.exec(location.hash || '');
+    if (c) setActiveTab(c[1]);
+    showList();
   }
 
   document.querySelectorAll('.tab').forEach(function (t) {
     t.addEventListener('click', function () {
-      activeCat = t.getAttribute('data-cat');
-      document.querySelectorAll('.tab').forEach(function (x) {
-        var on = x === t;
-        x.classList.toggle('on', on);
-        x.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
+      var cat = t.getAttribute('data-cat');
+      setActiveTab(cat);
+      try { history.replaceState(null, '', '#' + cat); } catch (e) { }
       renderList();
     });
   });

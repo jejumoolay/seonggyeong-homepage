@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>게시판 관리자 | 성경철강농자재</title>
-<meta name="description" content="성경철강농자재 공지사항·영농정보 게시판 관리자 화면입니다.">
+<meta name="description" content="성경철강농자재 공지사항·영농정보·실적사진 게시판 관리자 화면입니다.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="images/logo.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -92,6 +92,10 @@
   .pill{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:6px;line-height:1.5}
   .pill.notice{background:var(--wheat);color:var(--green-900)}
   .pill.farming{background:var(--green-100);color:var(--green-700)}
+  .pill.portfolio{background:var(--green-700);color:#fff}
+  .post-card .mini{flex:none;width:76px;height:76px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--green-100)}
+  .post-card .mini img{width:100%;height:100%;object-fit:cover}
+  .hint{display:block;font-size:.79rem;font-weight:500;color:var(--muted);margin-top:2px}
   .empty{padding:40px 20px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);font-size:.95rem}
 
   @media (max-width:640px){
@@ -127,7 +131,7 @@
       <form class="login-card" id="loginForm" novalidate>
         <span class="eyebrow">ADMIN ONLY</span>
         <h1>게시판 관리자 로그인</h1>
-        <p>성경철강농자재 공지사항·영농정보 게시판입니다. 관리자만 글을 쓰고 고치고 지울 수 있습니다.</p>
+        <p>성경철강농자재 공지사항·영농정보·실적사진 게시판입니다. 관리자만 글을 쓰고 고치고 지울 수 있습니다.</p>
         <label class="field">관리자 비밀번호
           <input id="pwInput" type="password" autocomplete="current-password" placeholder="관리자 비밀번호를 입력해 주세요">
         </label>
@@ -140,7 +144,7 @@
     <section id="appView" hidden>
       <div class="top-row">
         <div>
-          <h1>공지사항 · 영농정보 관리</h1>
+          <h1>공지사항 · 영농정보 · 실적사진 관리</h1>
           <p>글을 쓰고, 사진을 붙이고, 고치거나 지울 수 있습니다.</p>
         </div>
         <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">로그아웃</button>
@@ -150,6 +154,7 @@
         <div class="tabs" role="tablist">
           <button type="button" class="tab on" role="tab" data-cat="notice">공지사항<span class="cnt" id="cnt-notice">0</span></button>
           <button type="button" class="tab" role="tab" data-cat="farming">영농정보<span class="cnt" id="cnt-farming">0</span></button>
+          <button type="button" class="tab" role="tab" data-cat="portfolio">실적사진<span class="cnt" id="cnt-portfolio">0</span></button>
         </div>
         <button type="button" class="btn btn-solid btn-sm new-btn" id="newPostBtn">＋ 새 글 쓰기</button>
       </div>
@@ -162,6 +167,7 @@
             <select id="ed-category">
               <option value="notice">공지사항</option>
               <option value="farming">영농정보</option>
+              <option value="portfolio">실적사진</option>
             </select>
           </label>
           <label class="field">작성자
@@ -171,12 +177,16 @@
         <label class="field">제목
           <input id="ed-title" maxlength="120" placeholder="제목을 입력해 주세요">
         </label>
-        <label class="field">내용
+        <label class="field" id="ed-summary-field" hidden>한 줄 요약 · 현장/품목
+          <input id="ed-summary" maxlength="200" placeholder="예: 경북 영천시 화산면 · 포도 비가림 3동 파이프·비닐 공급">
+          <span class="hint">실적사진 카드와 사진 상세 화면에 제목 아래로 보입니다. (최대 200자, 선택)</span>
+        </label>
+        <label class="field" id="ed-body-field">내용
           <textarea id="ed-body" maxlength="10000" placeholder="내용을 입력해 주세요.&#10;줄바꿈과 빈 줄이 그대로 보입니다."></textarea>
         </label>
 
         <div class="field" style="margin-bottom:6px">
-          <span style="font-size:.86rem;font-weight:700;color:var(--muted);display:block;margin-bottom:6px">사진 첨부 <span style="font-weight:600;color:var(--green-700)">(최대 5장 · 자동으로 1200px WebP로 줄여 올립니다)</span></span>
+          <span style="font-size:.86rem;font-weight:700;color:var(--muted);display:block;margin-bottom:6px">사진 첨부 <span id="ed-photo-req" style="font-weight:700;color:var(--soil)" hidden>· 실적사진은 사진 1장 이상 꼭 첨부</span> <span style="font-weight:600;color:var(--green-700)">(최대 5장 · 자동으로 1200px WebP로 줄여 올립니다)</span></span>
           <div class="drop" id="ed-drop">
             <p>사진을 여기에 끌어다 놓거나 아래 버튼을 눌러 고르세요.</p>
             <button type="button" class="btn btn-ghost btn-sm" id="ed-pick">📷 사진 고르기</button>
@@ -208,7 +218,7 @@
   var STORE_KEY = 'sk_board_admin_pw';
   var MAX_PHOTOS = 5;
   var MAX_BYTES = 1572864;
-  var CATS = { notice: '공지사항', farming: '영농정보' };
+  var CATS = { notice: '공지사항', farming: '영농정보', portfolio: '실적사진' };
 
   var PW = '';
   var state = { posts: [], activeCat: 'notice', editingId: null, urls: [], original: [] };
@@ -291,6 +301,13 @@
   function renderCounts() {
     $('cnt-notice').textContent = String(state.posts.filter(function (p) { return p.category === 'notice'; }).length);
     $('cnt-farming').textContent = String(state.posts.filter(function (p) { return p.category === 'farming'; }).length);
+    $('cnt-portfolio').textContent = String(state.posts.filter(function (p) { return p.category === 'portfolio'; }).length);
+  }
+  function pillClass(cat) { return cat === 'farming' ? 'farming' : (cat === 'portfolio' ? 'portfolio' : 'notice'); }
+  function setActiveCat(cat) {
+    if (!CATS[cat]) cat = 'notice';
+    state.activeCat = cat;
+    document.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-cat') === cat); });
   }
   function renderList() {
     var box = $('postList');
@@ -300,11 +317,14 @@
       return;
     }
     box.innerHTML = rows.map(function (p) {
-      var n = (p.image_urls || []).length;
-      return '<div class="card post-card" data-id="' + esc(p.id) + '">' +
-        '<div class="body"><div class="meta"><span class="pill ' + (p.category === 'farming' ? 'farming' : 'notice') + '">' + esc(CATS[p.category] || p.category) + '</span>' +
+      var imgs = p.image_urls || [];
+      var n = imgs.length;
+      var mini = (p.category === 'portfolio' && n) ? '<div class="mini"><img src="' + esc(imgs[0]) + '" alt="" loading="lazy"></div>' : '';
+      var txt = (p.summary && String(p.summary).trim()) ? p.summary : String(p.body || '').replace(/\s+/g, ' ').slice(0, 140);
+      return '<div class="card post-card" data-id="' + esc(p.id) + '">' + mini +
+        '<div class="body"><div class="meta"><span class="pill ' + pillClass(p.category) + '">' + esc(CATS[p.category] || p.category) + '</span>' +
         '<span>' + esc(fmtDateTime(p.created_at)) + '</span><span>사진 ' + n + '장</span></div>' +
-        '<h3>' + esc(p.title) + '</h3><p class="ex">' + esc(String(p.body || '').replace(/\s+/g, ' ').slice(0, 140)) + '</p></div>' +
+        '<h3>' + esc(p.title) + '</h3><p class="ex">' + esc(txt) + '</p></div>' +
         '<div class="acts">' +
         '<button type="button" class="btn btn-solid btn-sm" data-act="edit">수정</button>' +
         '<button type="button" class="btn btn-danger btn-sm" data-act="del">삭제</button>' +
@@ -314,8 +334,7 @@
   }
   document.querySelectorAll('.tab').forEach(function (t) {
     t.addEventListener('click', function () {
-      state.activeCat = t.getAttribute('data-cat');
-      document.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('on', x === t); });
+      setActiveCat(t.getAttribute('data-cat'));
       renderList();
     });
   });
@@ -346,6 +365,14 @@
   });
 
   /* ================= 글쓰기 / 수정 ================= */
+  function isPortfolioCat() { return $('ed-category').value === 'portfolio'; }
+  function syncCatFields() {
+    var pf = isPortfolioCat();
+    $('ed-summary-field').hidden = !pf;
+    $('ed-photo-req').hidden = !pf;
+  }
+  $('ed-category').addEventListener('change', syncCatFields);
+
   function openEditor(post) {
     state.editingId = post ? post.id : null;
     state.original = post ? (post.image_urls || []).slice() : [];
@@ -354,9 +381,11 @@
     $('ed-category').value = post ? post.category : state.activeCat;
     $('ed-author').value = post ? (post.author || '관리자') : '관리자';
     $('ed-title').value = post ? post.title : '';
+    $('ed-summary').value = post ? (post.summary || '') : '';
     $('ed-body').value = post ? post.body : '';
     $('ed-err').hidden = true;
     $('ed-upmsg').textContent = ''; $('ed-upmsg').className = 'msg';
+    syncCatFields();
     renderThumbs();
     $('editor').hidden = false;
     try { $('editor').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
@@ -365,10 +394,11 @@
     if (!skipCleanup) state.urls.forEach(function (u) { if (state.original.indexOf(u) < 0) edgeDelete(u); });
     state.editingId = null; state.urls = []; state.original = [];
     $('editor').hidden = true;
-    $('ed-title').value = ''; $('ed-body').value = '';
+    $('ed-title').value = ''; $('ed-summary').value = ''; $('ed-body').value = '';
     $('ed-thumbs').innerHTML = '';
   }
   function renderThumbs() {
+    var e = $('ed-err'); if (e) e.hidden = true;
     $('ed-thumbs').innerHTML = state.urls.map(function (u, i) {
       return '<div class="thumb"><img src="' + esc(u) + '" alt="첨부 사진 ' + (i + 1) + '"><button type="button" class="rm" data-rm="' + i + '" aria-label="사진 빼기">×</button></div>';
     }).join('');
@@ -464,19 +494,21 @@
     var author = val('ed-author') || '관리자';
     var title = val('ed-title');
     var body = val('ed-body');
-    if (category !== 'notice' && category !== 'farming') { err.textContent = '분류를 선택해 주세요.'; err.hidden = false; return; }
+    var summary = category === 'portfolio' ? val('ed-summary') : '';
+    if (!CATS[category]) { err.textContent = '분류를 선택해 주세요.'; err.hidden = false; return; }
     if (!title) { err.textContent = '제목을 입력해 주세요.'; err.hidden = false; return; }
+    if (category === 'portfolio' && state.urls.length < 1) { err.textContent = '실적사진은 사진을 1장 이상 첨부해 주세요.'; err.hidden = false; return; }
     if (!body) { err.textContent = '내용을 입력해 주세요.'; err.hidden = false; return; }
+    if (summary.length > 200) { err.textContent = '요약은 200자까지 쓸 수 있습니다.'; err.hidden = false; return; }
     if ($('ed-upmsg').textContent.indexOf('올리는 중') >= 0) { err.textContent = '사진을 다 올린 뒤에 저장해 주세요.'; err.hidden = false; return; }
     var btn = $('ed-save'); btn.disabled = true; btn.textContent = '저장 중…';
     var req = state.editingId
-      ? sbRpc('sk_admin_update_post', { p_admin_pw: PW, p_id: state.editingId, p_category: category, p_title: title, p_body: body, p_image_urls: state.urls, p_author: author })
-      : sbRpc('sk_admin_create_post', { p_admin_pw: PW, p_category: category, p_title: title, p_body: body, p_image_urls: state.urls, p_author: author });
+      ? sbRpc('sk_admin_update_post', { p_admin_pw: PW, p_id: state.editingId, p_category: category, p_title: title, p_body: body, p_image_urls: state.urls, p_author: author, p_summary: summary })
+      : sbRpc('sk_admin_create_post', { p_admin_pw: PW, p_category: category, p_title: title, p_body: body, p_image_urls: state.urls, p_author: author, p_summary: summary });
     req.then(function () {
       var kept = state.urls.slice();
       state.original.forEach(function (u) { if (kept.indexOf(u) < 0) edgeDelete(u); });
-      state.activeCat = category;
-      document.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-cat') === category); });
+      setActiveCat(category);
       closeEditor(true);
       return loadPosts();
     }).catch(function (e2) {
@@ -486,6 +518,8 @@
 
   /* ================= 시작 ================= */
   (function boot() {
+    if (/^#portfolio$/.test(location.hash || '')) setActiveCat('portfolio');
+    else if (/^#farming$/.test(location.hash || '')) setActiveCat('farming');
     var saved = '';
     try { saved = sessionStorage.getItem(STORE_KEY) || ''; } catch (e) { }
     if (!saved) { showLogin(); return; }
